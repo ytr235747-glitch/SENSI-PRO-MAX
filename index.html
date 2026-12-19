@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENSI MASTER PRO V4</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;
+ background:#080d19;color:white;
+ font-family:Arial,sans-serif
+}
+h2{text-align:center;color:#00e5ff}
+.card{
+ background:#17243a;padding:17px;
+ border-radius:15px;margin-top:15px;
+ border:1px solid #263c58
+}
+label{
+ display:block;margin-top:14px;
+ color:#9eefff
+}
+select,input,button{
+ width:100%;padding:14px;margin-top:8px;
+ border:0;border-radius:9px;font-size:15px
+}
+select,input{background:#eaf4ff;color:#101827}
+button{
+ background:#00c8ef;color:#06131b;
+ font-weight:bold;cursor:pointer
+}
+.copy{
+ background:#16d98b;margin-top:12px
+}
+.result{
+ background:#243750;padding:16px;
+ border-radius:12px;margin-top:16px
+}
+.value{
+ font-size:19px;color:#00e5ff;
+ font-weight:bold
+}
+small{color:#b9c7d8;line-height:1.7}
+hr{border:0;border-top:1px solid #49617e}
+</style>
+</head>
+
+<body>
+
+<h2>🔥 SENSI MASTER PRO V4</h2>
+
+<div class="card">
+
+<label>মোবাইল ব্র্যান্ড</label>
+<select id="brand">
+<option value="">ব্র্যান্ড নির্বাচন করুন</option>
+</select>
+
+<label>মোবাইল মডেল</label>
+<input id="model" list="models"
+placeholder="ফোনের মডেল লিখুন">
+<datalist id="models"></datalist>
+
+<label>RAM নির্বাচন</label>
+<select id="ram">
+<option value="2">2GB</option>
+<option value="3">3GB</option>
+<option value="4">4GB</option>
+<option value="6">6GB</option>
+<option value="8" selected>8GB</option>
+<option value="12">12GB</option>
+<option value="16">16GB</option>
+</select>
+
+<label>Match নির্বাচন</label>
+<select id="match">
+<option>BR Match</option>
+<option>CS Match</option>
+<option>Custom Match</option>
+</select>
+
+<label>Headshot নির্বাচন</label>
+<select id="head">
+<option>One Tap</option>
+<option>Drag Headshot</option>
+</select>
+
+<button onclick="generate()">
+GENERATE MY SENSI
+</button>
+
+<div class="result" id="result">
+আপনার মোবাইল নির্বাচন করুন।
+</div>
+
+</div>
+
+<script>
+
+const phones={
+"Redmi":[
+"Redmi 1S","Redmi 2","Redmi 3","Redmi 4",
+"Redmi 5","Redmi 6","Redmi 7","Redmi 8",
+"Redmi 9","Redmi 10","Redmi 12","Redmi 13",
+"Redmi 14C","Redmi 15","Redmi 15C",
+"Redmi Note 7","Redmi Note 8","Redmi Note 9",
+"Redmi Note 10","Redmi Note 11","Redmi Note 12",
+"Redmi Note 13","Redmi Note 14",
+"Redmi Note 14 Pro","Redmi Note 15"
+],
+
+"Samsung":[
+"Galaxy A01","Galaxy A02","Galaxy A03","Galaxy A04",
+"Galaxy A05","Galaxy A06","Galaxy A10","Galaxy A12",
+"Galaxy A13","Galaxy A14","Galaxy A15","Galaxy A16",
+"Galaxy A20","Galaxy A21s","Galaxy A22","Galaxy A23",
+"Galaxy A24","Galaxy A25","Galaxy A32","Galaxy A34",
+"Galaxy A35","Galaxy A50","Galaxy A51","Galaxy A52",
+"Galaxy A54","Galaxy A55","Galaxy S20","Galaxy S21",
+"Galaxy S22","Galaxy S23","Galaxy S24","Galaxy S25"
+],
+
+"Vivo":[
+"Vivo Y11","Vivo Y12","Vivo Y15","Vivo Y16",
+"Vivo Y17","Vivo Y20","Vivo Y21","Vivo Y22",
+"Vivo Y27","Vivo Y28","Vivo Y30","Vivo Y33",
+"Vivo Y35","Vivo Y36","Vivo V20","Vivo V21",
+"Vivo V23","Vivo V25","Vivo V27","Vivo V29",
+"Vivo V30","Vivo V40"
+],
+
+"OPPO":[
+"OPPO A15","OPPO A16","OPPO A17","OPPO A18",
+"OPPO A31","OPPO A38","OPPO A54","OPPO A57",
+"OPPO A58","OPPO A78","OPPO A96","OPPO Reno 5",
+"OPPO Reno 6","OPPO Reno 7","OPPO Reno 8",
+"OPPO Reno 10","OPPO Reno 11","OPPO Reno 12"
+],
+
+"Realme":[
+"Realme C11","Realme C12","Realme C15","Realme C20",
+"Realme C21","Realme C25","Realme C30","Realme C31",
+"Realme C33","Realme C35","Realme C51","Realme C53",
+"Realme C55","Realme C61","Realme C63","Realme C65",
+"Realme C67","Realme C75","Realme Narzo 50",
+"Realme Narzo 60","Realme GT 6"
+],
+
+"Infinix":[
+"Infinix Hot 8","Infinix Hot 9","Infinix Hot 10",
+"Infinix Hot 11","Infinix Hot 12","Infinix Hot 20",
+"Infinix Hot 30","Infinix Hot 40","Infinix Hot 50",
+"Infinix Hot 60","Infinix Smart 5","Infinix Smart 6",
+"Infinix Smart 7","Infinix Smart 8","Infinix Smart 9",
+"Infinix Note 10","Infinix Note 11","Infinix Note 12",
+"Infinix Note 30","Infinix Note 40","Infinix GT 20 Pro"
+],
+
+"Tecno":[
+"Tecno Spark 6","Tecno Spark 7","Tecno Spark 8",
+"Tecno Spark 9","Tecno Spark 10","Tecno Spark 20",
+"Tecno Spark 30","Tecno Spark 40","Tecno Pop 5",
+"Tecno Pop 6","Tecno Pop 7","Tecno Pop 8",
+"Tecno Camon 20","Tecno Camon 30","Tecno Pova 5",
+"Tecno Pova 6"
+],
+
+"POCO":[
+"POCO C3","POCO C31","POCO C40","POCO C50",
+"POCO C55","POCO C65","POCO C75","POCO M3",
+"POCO M4 Pro","POCO M5","POCO M6","POCO X3",
+"POCO X3 Pro","POCO X4 Pro","POCO X5","POCO X6",
+"POCO X7","POCO F3","POCO F4","POCO F5",
+"POCO F6","POCO F7"
+],
+
+"OnePlus":[
+"OnePlus 7","OnePlus 8","OnePlus 9","OnePlus 10",
+"OnePlus 11","OnePlus 12","OnePlus 13",
+"OnePlus Nord 2","OnePlus Nord 3","OnePlus Nord 4"
+],
+
+"Motorola":[
+"Moto G10","Moto G20","Moto G30","Moto G40",
+"Moto G50","Moto G60","Moto G62","Moto G73",
+"Moto G84","Moto Edge 30","Moto Edge 40","Moto Edge 50"
+],
+
+"Google Pixel":[
+"Pixel 4","Pixel 5","Pixel 6","Pixel 6a",
+"Pixel 7","Pixel 7a","Pixel 8","Pixel 8a",
+"Pixel 9","Pixel 9 Pro"
+],
+
+"iPhone":[
+"iPhone 11","iPhone 12","iPhone 13","iPhone 14",
+"iPhone 15","iPhone 16","iPhone 17",
+"iPhone 11 Pro","iPhone 12 Pro","iPhone 13 Pro",
+"iPhone 14 Pro","iPhone 15 Pro","iPhone 16 Pro"
+],
+
+"iQOO":[
+"iQOO Z6","iQOO Z7","iQOO Z9","iQOO Neo 7",
+"iQOO Neo 9","iQOO 11","iQOO 12","iQOO 13"
+],
+
+"itel":[
+"itel A23","itel A27","itel A49","itel A58",
+"itel A60","itel A70","itel A80","itel S16",
+"itel S18","itel S23","itel S24"
+],
+
+"Huawei":[
+"Huawei P30","Huawei P40","Huawei P50","Huawei P60",
+"Huawei Mate 20","Huawei Mate 30","Huawei Mate 40",
+"Huawei Nova 9","Huawei Nova 11","Huawei Nova 12"
+],
+
+"Honor":[
+"Honor X6","Honor X7","Honor X8","Honor X9",
+"Honor 50","Honor 70","Honor 90","Honor 200",
+"Honor Magic 6"
+],
+
+"Asus":[
+"ROG Phone 5","ROG Phone 6","ROG Phone 7",
+"ROG Phone 8","Zenfone 9","Zenfone 10"
+],
+
+"Nokia":[
+"Nokia C10","Nokia C20","Nokia C21","Nokia C22",
+"Nokia G10","Nokia G20","Nokia G21","Nokia G22",
+"Nokia G42","Nokia X10","Nokia X20"
+],
+
+"Nothing":[
+"Nothing Phone 1","Nothing Phone 2",
+"Nothing Phone 2a","Nothing Phone 3"
+],
+
+"Other":[]
+};
+
+const brand=document.getElementById("brand");
+const model=document.getElementById("model");
+const datalist=document.getElementById("models");
+
+Object.keys(phones).forEach(b=>{
+ let op=document.createElement("option");
+ op.value=b;
+ op.textContent=b;
+ brand.appendChild(op);
+});
+
+brand.addEventListener("change",()=>{
+ datalist.innerHTML="";
+ model.value="";
+ (phones[brand.value]||[]).forEach(m=>{
+  let op=document.createElement("option");
+  op.value=m;
+  datalist.appendChild(op);
+ });
+});
+
+function hashText(text){
+ let h=2166136261;
+ for(let i=0;i<text.length;i++){
+  h^=text.charCodeAt(i);
+  h=Math.imul(h,16777619);
+ }
+ return h>>>0;
+}
+
+function generate(){
+
+ const b=brand.value;
+ const m=model.value.trim();
+ const ram=Number(document.getElementById("ram").value);
+ const match=document.getElementById("match").value;
+ const head=document.getElementById("head").value;
+
+ if(!b||!m){
+  alert("ব্র্যান্ড ও মডেল নির্বাচন করুন");
+  return;
+ }
+
+ let seed=hashText([b,m,ram,match,head].join("|"));
+
+ function next(min,max){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  return min+(seed%(max-min+1));
+ }
+
+ const ramOffset={
+  2:-8,3:-6,4:-4,6:0,8:3,12:5,16:7
+ }[ram];
+
+ const matchOffset={
+  "BR Match":0,
+  "CS Match":5,
+  "Custom Match":-2
+ }[match];
+
+ const headOffset={
+  "One Tap":5,
+  "Drag Headshot":-3
+ }[head];
+
+ function make(min,max){
+  return Math.max(0,Math.min(200,
+   next(min,max)+ramOffset+matchOffset+headOffset
+  ));
+ }
+
+ const general=make(155,185);
+ const red=make(145,180);
+ const x2=make(125,170);
+ const x4=make(110,160);
+ const sniper=make(65,110);
+ const free=make(100,150);
+ const dpi=next(240,399);
+ const fire=next(40,60);
+
+ window.currentSettings=[
+  "SENSI MASTER PRO V4",
+  "Phone: "+m,
+  "Brand: "+b,
+  "RAM: "+ram+"GB",
+  "Match: "+match,
+  "Headshot: "+head,
+  "General: "+general,
+  "Red Dot: "+red,
+  "2X Scope: "+x2,
+  "4X Scope: "+x4,
+  "Sniper Scope: "+sniper,
+  "Free Look: "+free,
+  "DPI Suggestion: "+dpi,
+  "Fire Button: "+fire+"%"
+ ].join("\n");
+
+ document.getElementById("result").innerHTML=`
+ <h3>🔥 ${m}</h3>
+ <p>Brand: ${b}</p>
+ <p>RAM: ${ram}GB</p>
+ <p>Match: ${match}</p>
+ <p>Headshot: ${head}</p>
+ <hr>
+ <h3>🎯 SENSITIVITY</h3>
+ <p>General: <span class="value">${general}</span></p>
+ <p>Red Dot: <span class="value">${red}</span></p>
+ <p>2X Scope: <span class="value">${x2}</span></p>
+ <p>4X Scope: <span class="value">${x4}</span></p>
+ <p>Sniper Scope: <span class="value">${sniper}</span></p>
+ <p>Free Look: <span class="value">${free}</span></p>
+ <hr>
+ <h3>⚙️ EXTRA SETTINGS</h3>
+ <p>DPI Suggestion: <span class="value">${dpi}</span></p>
+ <p>Fire Button: <span class="value">${fire}%</span></p>
+ <button class="copy" onclick="copySettings()">
+ COPY ALL SETTINGS
+ </button>
+ <small>
+ পরীক্ষামূলক প্রোফাইল। গেমে পরীক্ষা করে মান সামঞ্জস্য করুন।
+ DPI পরিবর্তন ঐচ্ছিক।
+ </small>
+ `;
+}
+
+// Android WebView ও সাধারণ ব্রাউজারের জন্য কপি
+async function copySettings(){
+
+ if(!window.currentSettings){
+  alert("আগে সেনসি Generate করুন!");
+  return;
+ }
+
+ const text=window.currentSettings;
+
+ // প্রথমে Clipboard API
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+   alert("✅ সব সেনসি কপি হয়েছে!");
+   return;
+  }
+ }catch(e){}
+
+ // বিকল্প Copy পদ্ধতি
+ const area=document.createElement("textarea");
+ area.value=text;
+ area.readOnly=true;
+ area.style.position="fixed";
+ area.style.left="-9999px";
+ area.style.top="0";
+ document.body.appendChild(area);
+
+ area.focus();
+ area.select();
+ area.setSelectionRange(0,area.value.length);
+
+ let success=false;
+ try{
+  success=document.execCommand("copy");
+ }catch(e){}
+
+ area.remove();
+
+ if(success){
+  alert("✅ সব সেনসি কপি হয়েছে!");
+ }else{
+  // সর্বশেষ বিকল্প: ম্যানুয়াল কপি
+  const result=document.getElementById("result");
+  const old=result.innerHTML;
+  result.innerHTML=`
+   <h3>ম্যানুয়ালি কপি করুন</h3>
+   <textarea id="manualCopy"
+   style="width:100%;height:230px;padding:12px"
+   readonly></textarea>
+   <button onclick="
+    document.getElementById('manualCopy').select();
+    document.getElementById('manualCopy').setSelectionRange(0,99999);
+   ">SELECT ALL & COPY</button>
+   <button onclick="location.reload()">BACK</button>
+  `;
+  document.getElementById("manualCopy").value=text;
+ }
+}
+
+</script>
+</body>
+</html>
